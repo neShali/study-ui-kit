@@ -1,0 +1,284 @@
+.container {
+  --sui-container-gap: var(--sui-space-2);
+  --sui-container-padding: 0.75rem 2rem;
+  --sui-container-min-height: auto;
+  --sui-container-border: 0 solid transparent;
+  --sui-container-radius: 0;
+  --sui-container-bg: transparent;
+  --sui-container-shadow: none;
+  --sui-container-hover-bg: var(--sui-bg-field);
+  --sui-container-hover-border: var(--sui-container-border);
+  --sui-container-hover-shadow: var(--sui-container-shadow);
+  --sui-container-active-bg: var(--sui-bg-button-ghost-bs-click);
+  --sui-container-active-border: var(--sui-container-border);
+  --sui-container-active-shadow: var(--sui-container-shadow);
+  --sui-container-checked-bg: var(--sui-container-bg);
+  --sui-container-checked-border: var(--sui-container-border);
+  --sui-container-checked-shadow: var(--sui-container-shadow);
+  --sui-container-checked-hover-bg: var(--sui-container-checked-bg);
+  --sui-container-checked-hover-border: var(--sui-container-checked-border);
+  --sui-container-checked-hover-shadow: var(--sui-container-checked-shadow);
+  --sui-container-checked-active-bg: var(--sui-container-checked-bg);
+
+  --sui-label-color: var(--sui-text-secondary);
+  --sui-label-disabled-color: var(--sui-text-disabled);
+  --sui-label-error-color: var(--sui-system-red);
+  --sui-label-font-size: 0.8125rem;
+  --sui-label-line-height: 1.125rem;
+
+  --sui-radio-border: 1px solid var(--sui-border-main);
+  --sui-radio-bg: var(--sui-bg-field);
+  --sui-radio-shadow: none;
+  --sui-radio-hover-border: 2px solid var(--sui-brand-primary-default);
+  --sui-radio-hover-bg: var(--sui-radio-bg);
+  --sui-radio-hover-shadow: var(--sui-radio-shadow);
+  --sui-radio-active-border: var(--sui-radio-border);
+  --sui-radio-active-bg: var(--sui-radio-bg);
+  --sui-radio-active-shadow: var(--sui-radio-shadow);
+  --sui-radio-checked-border: 1px solid var(--sui-brand-primary-default);
+  --sui-radio-checked-bg: var(--sui-brand-primary-default);
+  --sui-radio-checked-shadow: var(--sui-radio-shadow);
+  --sui-radio-checked-hover-border: var(--sui-radio-checked-border);
+  --sui-radio-checked-hover-bg: var(--sui-radio-checked-bg);
+  --sui-radio-checked-hover-shadow: var(--sui-radio-checked-shadow);
+  --sui-radio-dot-bg: transparent;
+  --sui-radio-dot-checked-bg: var(--sui-bg-field);
+  --sui-radio-disabled-border: var(--sui-radio-border);
+  --sui-radio-disabled-bg: var(--sui-radio-bg);
+  --sui-radio-disabled-shadow: var(--sui-radio-shadow);
+  --sui-radio-disabled-dot-bg: var(--sui-bg-button-disabled);
+  --sui-radio-error-border: 1px solid var(--sui-system-red);
+  --sui-radio-error-bg: var(--sui-bg-field);
+  --sui-radio-error-shadow: var(--sui-radio-shadow);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sui-container-gap);
+  cursor: pointer;
+  user-select: none;
+  padding: var(--sui-container-padding);
+  min-height: var(--sui-container-min-height);
+  width: 100%;
+  border: var(--sui-container-border);
+  border-radius: var(--sui-container-radius);
+  background: var(--sui-container-bg);
+  box-shadow: var(--sui-container-shadow);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &.disabled,
+  &.error {
+    cursor: default;
+  }
+
+  &:hover:not(.disabled):not(.error):not(:is(.checked, :has(input:checked))) {
+    background-color: var(--sui-container-hover-bg);
+    border: var(--sui-container-hover-border);
+    box-shadow: var(--sui-container-hover-shadow);
+  }
+
+  &:active:not(.disabled):not(.error):not(:is(.checked, :has(input:checked))) {
+    background-color: var(--sui-container-active-bg);
+    border: var(--sui-container-active-border);
+    box-shadow: var(--sui-container-active-shadow);
+  }
+
+  &:is(.checked, :has(input:checked)) {
+    background: var(--sui-container-checked-bg);
+    border: var(--sui-container-checked-border);
+    box-shadow: var(--sui-container-checked-shadow);
+  }
+
+  &:is(.checked, :has(input:checked)):hover:not(.disabled):not(.error) {
+    background: var(--sui-container-checked-hover-bg);
+    border: var(--sui-container-checked-hover-border);
+    box-shadow: var(--sui-container-checked-hover-shadow);
+  }
+
+  &.noLabel {
+    padding: 0;
+    gap: 0;
+    background-color: transparent;
+    border: 0;
+    min-height: auto;
+
+    &:not(.disabled):hover {
+      background-color: transparent;
+    }
+
+    &:active:not(.disabled):not(.error) {
+      background-color: transparent;
+    }
+  }
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  z-index: 1;
+  margin: 0;
+  cursor: inherit;
+}
+
+.radio {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: var(--sui-radio-border);
+  background: var(--sui-radio-bg);
+  box-shadow: var(--sui-radio-shadow);
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--sui-radio-dot-bg);
+    transition: background 0.15s;
+  }
+}
+
+.label {
+  color: var(--sui-label-color);
+  font-size: var(--sui-label-font-size);
+  line-height: var(--sui-label-line-height);
+}
+
+.container:hover:not(.disabled):not(.error):not(:is(.checked, :has(input:checked))) .radio {
+  border: var(--sui-radio-hover-border);
+  background: var(--sui-radio-hover-bg);
+  box-shadow: var(--sui-radio-hover-shadow);
+}
+
+.container:active:not(.disabled):not(.error):not(:is(.checked, :has(input:checked))) .radio {
+  border: var(--sui-radio-active-border);
+  background: var(--sui-radio-active-bg);
+  box-shadow: var(--sui-radio-active-shadow);
+}
+
+.container:is(.checked, :has(input:checked)) .radio {
+  border: var(--sui-radio-checked-border);
+  background: var(--sui-radio-checked-bg);
+  box-shadow: var(--sui-radio-checked-shadow);
+}
+
+.container:is(.checked, :has(input:checked)) .radio::after {
+  background: var(--sui-radio-dot-checked-bg);
+}
+
+.container:is(.checked, :has(input:checked)):hover:not(.disabled):not(.error) .radio {
+  border: var(--sui-radio-checked-hover-border);
+  background: var(--sui-radio-checked-hover-bg);
+  box-shadow: var(--sui-radio-checked-hover-shadow);
+}
+
+.container.disabled .radio {
+  border: var(--sui-radio-disabled-border);
+  background: var(--sui-radio-disabled-bg);
+  box-shadow: var(--sui-radio-disabled-shadow);
+}
+
+.container.disabled .radio::after {
+  background: var(--sui-radio-disabled-dot-bg);
+}
+
+.container.disabled .label {
+  color: var(--sui-label-disabled-color);
+}
+
+.container.error .radio {
+  border: var(--sui-radio-error-border);
+  background: var(--sui-radio-error-bg);
+  box-shadow: var(--sui-radio-error-shadow);
+}
+
+.container.error .label {
+  color: var(--sui-label-error-color);
+}
+
+.default {
+  --sui-container-checked-bg: var(--sui-bg-second-level);
+  --sui-container-checked-hover-bg: var(--sui-bg-second-level);
+  --sui-container-checked-active-bg: var(--sui-bg-button-ghost-bs-click);
+  --sui-radio-checked-hover-border: 1px solid var(--sui-brand-primary-click);
+  --sui-radio-checked-hover-bg: var(--sui-brand-primary-click);
+
+  &:is(.checked, :has(input:checked)) {
+    &:active:not(.disabled):not(.error) {
+      background-color: var(--sui-container-checked-active-bg);
+    }
+  }
+}
+
+.glass {
+  --sui-label-color: var(--sui-text-adverse);
+  --sui-container-checked-active-bg: var(--sui-bg-button-ghost-bs-click);
+  --sui-radio-border: 1px solid var(--sui-border-avatar);
+  --sui-radio-bg: var(--sui-border-avatar-glass);
+  --sui-radio-disabled-bg: var(--sui-border-avatar-glass);
+  --sui-radio-checked-hover-border: 1px solid var(--sui-brand-primary-click);
+  --sui-radio-checked-hover-bg: var(--sui-brand-primary-click);
+
+  &:is(.checked, :has(input:checked)):active:not(.disabled):not(.error) {
+    background-color: var(--sui-container-checked-active-bg);
+  }
+}
+
+.outlined {
+  --sui-container-min-height: 2.5rem;
+  --sui-container-padding: 0.5rem 0.5625rem 0.5rem 0.4375rem;
+  --sui-container-border: 0.5px solid var(--sui-border-main);
+  --sui-container-radius: 1.25rem;
+  --sui-container-bg: var(--sui-bg-second-level);
+  --sui-container-hover-bg: var(--sui-bg-second-level);
+  --sui-container-hover-border: var(--sui-container-border);
+  --sui-container-hover-shadow: 0 0 0 1.5px var(--sui-border-main);
+  --sui-container-active-bg: var(--sui-bg-second-level);
+  --sui-container-active-border: var(--sui-container-border);
+  --sui-container-active-shadow: 0 0 0 1.5px var(--sui-border-main);
+  --sui-container-checked-bg: var(--sui-bg-second-level);
+  --sui-container-checked-hover-bg: var(--sui-bg-second-level);
+  --sui-container-checked-hover-border: var(--sui-container-border);
+  --sui-radio-hover-border: 1px solid var(--sui-border-main);
+  --sui-radio-active-border: 1px solid var(--sui-brand-primary-default);
+  --sui-radio-active-shadow: 0 0 0 1px var(--sui-brand-primary-default);
+  --sui-radio-disabled-bg: var(--sui-bg-second-level);
+  --sui-radio-disabled-dot-bg: var(--sui-bg-second-level);
+  --sui-radio-error-border: 1px solid var(--sui-system-red);
+  --sui-radio-error-shadow: 0 0 0 1px var(--sui-system-red);
+
+  .radio {
+    flex-shrink: 0;
+  }
+
+  &.disabled {
+    --sui-radio-disabled-border: 1px solid var(--sui-border-main);
+  }
+
+  &.disabled:is(.checked, :has(input:checked)) {
+    --sui-radio-disabled-dot-bg: var(--sui-icon-disabled);
+  }
+}
+
+.container {
+  box-sizing: border-box;
+  font-family: var(--sui-font);
+}
+
+.input:focus-visible + .radio {
+  outline: 2px solid var(--sui-focus);
+  outline-offset: 2px;
+}

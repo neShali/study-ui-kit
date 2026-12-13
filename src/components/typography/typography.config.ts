@@ -1,0 +1,35 @@
+export const typographyConfig = {
+  webHeaders: {
+    w1: { lineHeight: 56, size: 48, tag: 'h1', weight: 600 },
+    w2: { lineHeight: 48, size: 40, tag: 'h1', weight: 600 },
+    w3: { lineHeight: 44, size: 36, tag: 'h1', weight: 600 },
+    w4: { lineHeight: 40, size: 32, tag: 'h1', weight: 600 },
+  },
+  headers: {
+    h1: { lineHeight: 36, size: 28, tag: 'h1', weight: 600 },
+    h2: { lineHeight: 32, size: 24, tag: 'h2', weight: 600 },
+    h3: { lineHeight: 28, size: 20, tag: 'h3', weight: 600 },
+    h4: { lineHeight: 24, size: 18, tag: 'h3', weight: 600 },
+    h5: { lineHeight: 24, size: 17, tag: 'h4', weight: 600 },
+    h6: { lineHeight: 24, size: 16, tag: 'h4', weight: 600 },
+    h7: { lineHeight: 24, size: 15, tag: 'h5', weight: 600 },
+    h8: { lineHeight: 20, size: 14, tag: 'h5', weight: 600 },
+    h9: { lineHeight: 20, size: 13, tag: 'h6', weight: 600 },
+    h10: { lineHeight: 16, size: 12, tag: 'h6', weight: 600 },
+    h11: { lineHeight: 12, size: 11, tag: 'h6', weight: 600 },
+    h12: { lineHeight: 12, size: 10, tag: 'h6', weight: 600 },
+  },
+  body: {
+    bLead: { lineHeight: 24, size: 20, tag: 'p' },
+    b1: { lineHeight: 24, size: 17, tag: 'p' },
+    b2: { lineHeight: 24, size: 16, tag: 'p' },
+    b3: { lineHeight: 24, size: 15, tag: 'p' },
+    b4: { lineHeight: 20, size: 14, tag: 'p' },
+    b5: { lineHeight: 20, size: 13, tag: 'p' },
+  },
+  caption: {
+    c1: { lineHeight: 16, size: 12, tag: 'span' },
+    c2: { lineHeight: 16, size: 11, tag: 'span' },
+    c3: { lineHeight: 12, size: 10, tag: 'span' },
+  },
+} as const;

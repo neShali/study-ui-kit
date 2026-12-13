@@ -1,0 +1,94 @@
+.toggle {
+  position: relative;
+  box-sizing: border-box;
+  width: 2.5rem;
+  background-color: var(--sui-bg-field);
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--sui-transition) ease;
+  display: flex;
+  align-items: center;
+  border: 0.5px solid var(--sui-border-main);
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  margin: 0;
+  cursor: inherit;
+}
+
+.toggle:hover {
+  border: 0.03125rem solid var(--sui-brand-primary-hover);
+}
+
+.circle {
+  border-radius: 0.625rem;
+  background-color: var(--sui-stable-color-white);
+  border: 0.03125rem solid var(--sui-border-main);
+  margin: 0.0625rem 0;
+  position: relative;
+  left: 0.075rem;
+  box-shadow: 0 0.125rem 0.25rem 0 var(--sui-transparent-black-40);
+  transition: transform var(--sui-transition) ease;
+}
+
+.v1 {
+  .circle {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.v2 {
+  .circle {
+    width: 1.5rem;
+    height: 1rem;
+  }
+}
+
+:is(.on, :has(.checkboxInput:checked)) {
+  background-color: var(--sui-brand-primary-default);
+}
+
+:is(.on, :has(.checkboxInput:checked)):hover {
+  background-color: var(--sui-brand-primary-click);
+  border: 0.03125rem solid var(--sui-border-main);
+}
+
+.v1:is(.on, :has(.checkboxInput:checked)) .circle {
+  transform: translateX(1.125rem);
+}
+
+.v2:is(.on, :has(.checkboxInput:checked)) .circle {
+  transform: translateX(0.75rem);
+}
+
+.disabled {
+  background-color: var(--sui-bg-button-disabled);
+  cursor: not-allowed;
+}
+
+.disabled .circle {
+  background-color: var(--sui-bg-button-disabled);
+  box-shadow: none;
+}
+
+.disabled.toggle:hover {
+  border: 0.03125rem solid var(--sui-border-main);
+  background-color: var(--sui-bg-button-disabled);
+}
+
+.toggle {
+  box-sizing: border-box;
+  font-family: var(--sui-font);
+}
+
+.toggle:has(:focus-visible) {
+  outline: 2px solid var(--sui-focus);
+  outline-offset: 2px;
+}

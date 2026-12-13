@@ -1,0 +1,46 @@
+@mixin border-radial-gradient(
+  $mainBg: --sui-transparent-black-25,
+  $secondBg: --sui-transparent-white-25,
+  $leftBorderShift: 15%,
+  $topBorderShift: 100%,
+  $rightBorderShift: 15%,
+  $bottomBorderShift: 100%,
+  $borderRadius: 1.5rem,
+  $withBackground: true
+) {
+  border: none;
+
+  @if $withBackground {
+    background: linear-gradient(0deg, var($mainBg) 0%, var($mainBg) 100%), var($secondBg);
+  }
+
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(
+        ellipse $leftBorderShift $topBorderShift at left top,
+        var(--sui-transparent-white-80) 0%,
+        var(--sui-transparent-white-10) 100%
+      ),
+      radial-gradient(
+        ellipse $rightBorderShift $bottomBorderShift at right bottom,
+        var(--sui-stable-color-white) 0%,
+        var(--sui-transparent-white-10) 100%
+      );
+
+    border-radius: $borderRadius;
+    padding: 0.0625rem;
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff, #fff) content-box,
+      linear-gradient(#fff, #fff);
+    mask-composite: exclude;
+  }
+}

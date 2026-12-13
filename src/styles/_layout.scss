@@ -1,0 +1,19 @@
+:root {
+  --sui-font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sui-space-1: 0.25rem;
+  --sui-space-2: 0.5rem;
+  --sui-space-3: 0.75rem;
+  --sui-space-4: 1rem;
+  --sui-space-6: 1.5rem;
+  --sui-radius-sm: 0.5rem;
+  --sui-radius-md: 0.75rem;
+  --sui-radius-lg: 1.25rem;
+  --sui-control-height: 2.5rem;
+  --sui-border-width: 1px;
+  --sui-shadow: 0 0.5rem 2rem var(--sui-transparent-black-15);
+  --sui-focus: var(--sui-brand-primary-default);
+  --sui-fast: 150ms;
+  --sui-transition: 300ms;
+  --sui-layer-dialog: 1000;
+  --sui-layer-popup: 1010;
+}

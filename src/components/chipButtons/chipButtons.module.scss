@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  gap: var(--sui-space-2);
+  flex-wrap: wrap;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  box-sizing: border-box;
+  padding: 0.25rem 0.875rem;
+  cursor: pointer;
+  border: 1px solid var(--sui-border-main);
+  border-radius: 999px;
+  background: var(--sui-bg-second-level);
+  color: var(--sui-text-secondary);
+}
+.chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.chip:has(input:checked) {
+  background: var(--sui-brand-secondary-default);
+  color: var(--sui-text-adverse);
+}
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--sui-focus);
+  outline-offset: 2px;
+}
+.chip:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}

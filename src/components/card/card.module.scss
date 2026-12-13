@@ -1,0 +1,35 @@
+.card {
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--sui-text-primary);
+  background: var(--sui-bg-second-level);
+  border: var(--sui-border-width) solid var(--sui-border-main);
+  border-radius: var(--sui-radius-lg);
+  font-family: var(--sui-font);
+}
+.elevated {
+  box-shadow: var(--sui-shadow);
+}
+.media {
+  overflow: hidden;
+  border-radius: var(--sui-radius-lg) var(--sui-radius-lg) 0 0;
+}
+.media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.body {
+  display: grid;
+  gap: var(--sui-space-3);
+  padding: var(--sui-space-6);
+}
+.description {
+  color: var(--sui-text-secondary);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sui-space-2);
+  align-items: center;
+}

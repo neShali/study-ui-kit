@@ -1,0 +1,34 @@
+.skeleton {
+  border-radius: 0.234375rem;
+  background: var(--sui-skeleton-gradient);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.dark {
+  --sui-skeleton-gradient: var(--sui-skeleton-gradient-dark);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+.skeleton {
+  box-sizing: border-box;
+}

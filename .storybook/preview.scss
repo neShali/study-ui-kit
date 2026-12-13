@@ -1,0 +1,10 @@
+.study-preview {
+  box-sizing: border-box;
+  min-width: min(16rem, 85vw);
+  max-width: 100%;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--sui-radius-lg);
+  background: var(--sui-bg-first-level);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font);
+}

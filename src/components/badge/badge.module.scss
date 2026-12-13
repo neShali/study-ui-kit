@@ -1,0 +1,32 @@
+.badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: var(--sui-space-1);
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font: 600 0.75rem/1.25rem var(--sui-font);
+  color: var(--sui-badge-fg, var(--sui-text-secondary));
+  background: var(--sui-badge-bg, var(--sui-bg-field));
+}
+.accent {
+  --sui-badge-fg: var(--sui-badge-accent);
+  --sui-badge-bg: color-mix(
+    in srgb,
+    var(--sui-brand-primary-default) 12%,
+    var(--sui-bg-second-level)
+  );
+}
+.success {
+  --sui-badge-fg: var(--sui-badge-success);
+  --sui-badge-bg: color-mix(in srgb, var(--sui-system-green) 14%, var(--sui-bg-second-level));
+}
+.warning {
+  --sui-badge-fg: var(--sui-badge-warning);
+  --sui-badge-bg: color-mix(in srgb, var(--sui-system-orange) 15%, var(--sui-bg-second-level));
+}
+.error {
+  --sui-badge-fg: var(--sui-badge-error);
+  --sui-badge-bg: color-mix(in srgb, var(--sui-system-red) 12%, var(--sui-bg-second-level));
+}

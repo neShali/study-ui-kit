@@ -1,0 +1,46 @@
+.root {
+  --sui-spin-color: currentColor;
+
+  cursor: progress;
+  animation: spin 1s linear infinite;
+}
+
+.toneDark {
+  --sui-spin-color: var(--sui-stable-color-black);
+}
+
+.toneLight {
+  --sui-spin-color: var(--sui-stable-color-white);
+}
+
+.toneGray {
+  --sui-spin-color: var(--sui-icon-secondary);
+}
+
+.spin {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  --sui-angle: 0deg;
+  background: conic-gradient(
+    from var(--sui-angle),
+    transparent 0deg,
+    var(--sui-spin-color) 360deg
+  );
+}
+
+.circle {
+  color: var(--sui-spin-color);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    animation: none;
+  }
+}

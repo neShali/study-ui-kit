@@ -1,0 +1,41 @@
+@use 'sass:math';
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+/* Font Sizes */
+@for $i from 10 through 48 {
+  .fs-#{$i} {
+    font-size: rem($i);
+  }
+}
+
+/* Line Heights */
+@for $i from 12 through 56 {
+  .lh-#{$i} {
+    line-height: rem($i);
+  }
+}
+
+/* Font Weights */
+.fw-400 {
+  font-weight: 400;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.link {
+  color: inherit;
+}
+
+.base {
+  font-family: var(--sui-font);
+  margin: 0;
+}

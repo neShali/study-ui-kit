@@ -1,0 +1,89 @@
+.surface,
+.trigger,
+.tooltip {
+  box-sizing: border-box;
+  font-family: var(--sui-font);
+}
+.surface {
+  z-index: var(--sui-layer-popup);
+  min-width: max(10rem, var(--radix-select-trigger-width, 0rem));
+  max-width: min(28rem, calc(100vw - 1rem));
+  max-height: min(
+    22rem,
+    var(
+      --radix-dropdown-menu-content-available-height,
+      var(--radix-select-content-available-height, 80vh)
+    )
+  );
+  overflow: auto;
+  padding: var(--sui-space-1);
+  border: var(--sui-border-width) solid var(--sui-border-main);
+  border-radius: var(--sui-radius-md);
+  box-shadow: var(--sui-shadow);
+  background: var(--sui-bg-second-level);
+  color: var(--sui-text-primary);
+}
+.trigger,
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--sui-space-2);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.trigger {
+  justify-content: space-between;
+  min-height: var(--sui-control-height);
+  padding: 0 var(--sui-space-3);
+  border: 1px solid var(--sui-border-main);
+  border-radius: var(--sui-radius-md);
+  color: var(--sui-text-primary);
+  background: var(--sui-bg-field);
+  cursor: pointer;
+}
+.trigger:disabled,
+.option[data-disabled] {
+  color: var(--sui-text-disabled);
+  cursor: default;
+}
+.trigger:focus-visible {
+  outline: 2px solid var(--sui-focus);
+  outline-offset: 2px;
+}
+.option,
+.label {
+  padding: var(--sui-space-2);
+}
+.option {
+  border-radius: var(--sui-radius-sm);
+  outline: none;
+  cursor: pointer;
+}
+.option[data-highlighted] {
+  background: var(--sui-bg-button-ghost-bs-hover);
+}
+.indicator {
+  margin-inline-start: auto;
+  display: flex;
+}
+.divider {
+  margin: 0.125rem 0;
+  border-top: 1px solid var(--sui-border-main);
+}
+.label {
+  color: var(--sui-text-secondary);
+  font-size: 0.75rem;
+}
+.tooltip {
+  z-index: var(--sui-layer-popup);
+  max-width: min(20rem, 90vw);
+  background: var(--sui-text-primary);
+  color: var(--sui-bg-second-level);
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--sui-radius-sm);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.arrow {
+  fill: var(--sui-text-primary);
+}

@@ -1,0 +1,120 @@
+:root,
+[data-study-theme='light'],
+[data-study-theme='dark'] {
+  --sui-brand-primary-default: #4255ff;
+  --sui-brand-primary-hover: #3848d9;
+  --sui-brand-primary-click: #3240bf;
+  --sui-brand-secondary-default: #000000;
+  --sui-brand-secondary-hover: #202020;
+  --sui-brand-secondary-click: #333333;
+  --sui-system-green: #0e8c40;
+  --sui-system-red: #ff456a;
+  --sui-system-orange: #f29c16;
+  --sui-system-light-blue: rgba(66, 85, 255, 0.2);
+  --sui-link: #4255ff;
+  --sui-bg-first-level: #f5f5f5;
+  --sui-bg-second-level: #ffffff;
+  --sui-bg-third-level: #f2f2f2;
+  --sui-bg-field: #f7f7f7;
+  --sui-bg-button-ghost-bs-hover: #e5e5e5;
+  --sui-bg-button-ghost-bs-click: #cccccc;
+  --sui-bg-button-disabled: #e5e5e5;
+  --sui-border-main: #e5e5e5;
+  --sui-border-avatar: rgba(0, 0, 0, 0.15);
+  --sui-border-avatar-glass: rgba(255, 255, 255, 0.2);
+  --sui-text-primary: #000000;
+  --sui-text-secondary: #333333;
+  --sui-text-description: #808080;
+  --sui-text-disabled: #b2b2b2;
+  --sui-text-adverse: #ffffff;
+  --sui-icon-primary: #000000;
+  --sui-icon-secondary: #808080;
+  --sui-icon-disabled: #b2b2b2;
+  --sui-stable-color-white: #ffffff;
+  --sui-stable-color-black: #000000;
+  --sui-fade-gradient-m2: #f9f9f9;
+  --sui-gs900: #191919;
+  --sui-gs875: #202020;
+  --sui-gs800: #333333;
+  --sui-gs200: #cccccc;
+  --sui-gs100: #e5e5e5;
+  --sui-gs0: #ffffff;
+  --sui-transparent-black-50: rgba(0, 0, 0, 0.5);
+  --sui-transparent-black-40: rgba(0, 0, 0, 0.4);
+  --sui-transparent-black-25: rgba(0, 0, 0, 0.25);
+  --sui-transparent-black-15: rgba(0, 0, 0, 0.15);
+  --sui-transparent-black-10: rgba(0, 0, 0, 0.1);
+  --sui-transparent-white-80: rgba(255, 255, 255, 0.8);
+  --sui-transparent-white-70: rgba(255, 255, 255, 0.7);
+  --sui-transparent-white-60: rgba(255, 255, 255, 0.6);
+  --sui-transparent-white-50: rgba(255, 255, 255, 0.5);
+  --sui-transparent-white-40: rgba(255, 255, 255, 0.4);
+  --sui-transparent-white-30: rgba(255, 255, 255, 0.3);
+  --sui-transparent-white-20: rgba(255, 255, 255, 0.2);
+  --sui-transparent-white-25: rgba(255, 255, 255, 0.25);
+  --sui-transparent-white-10: rgba(255, 255, 255, 0.1);
+  --sui-skeleton-gradient: linear-gradient(
+    90deg,
+    var(--sui-border-main) 0%,
+    var(--sui-border-main) 30%,
+    var(--sui-fade-gradient-m2) 45%,
+    var(--sui-bg-second-level) 50%,
+    var(--sui-fade-gradient-m2) 55%,
+    var(--sui-border-main) 70%,
+    var(--sui-border-main) 100%
+  );
+  --sui-skeleton-gradient-dark: linear-gradient(
+    90deg,
+    var(--sui-gs800) 0%,
+    var(--sui-gs800) 30%,
+    var(--sui-gs900) 45%,
+    var(--sui-gs875) 50%,
+    var(--sui-gs900) 55%,
+    var(--sui-gs800) 70%,
+    var(--sui-gs800) 100%
+  );
+  --sui-badge-accent: #3441b4;
+  --sui-badge-success: #126037;
+  --sui-badge-warning: #714008;
+  --sui-badge-error: #9d2342;
+}
+
+[data-study-theme='light'] {
+  color-scheme: light;
+}
+[data-study-theme='dark'] {
+  color-scheme: dark;
+  --sui-brand-secondary-default: #ffffff;
+  --sui-brand-secondary-hover: #e5e5e5;
+  --sui-brand-secondary-click: #cccccc;
+  --sui-bg-first-level: #131313;
+  --sui-bg-second-level: #202020;
+  --sui-bg-third-level: #191919;
+  --sui-bg-field: #191919;
+  --sui-bg-button-ghost-bs-hover: #202020;
+  --sui-bg-button-ghost-bs-click: #333333;
+  --sui-bg-button-disabled: #191919;
+  --sui-border-main: #333333;
+  --sui-border-avatar: rgba(255, 255, 255, 0.15);
+  --sui-text-primary: #ffffff;
+  --sui-text-secondary: #b2b2b2;
+  --sui-text-disabled: #333333;
+  --sui-text-adverse: #000000;
+  --sui-icon-primary: #ffffff;
+  --sui-icon-disabled: #333333;
+  --sui-fade-gradient-m2: #131313;
+  --sui-skeleton-gradient: linear-gradient(
+    90deg,
+    var(--sui-border-main) 0%,
+    var(--sui-border-main) 30%,
+    var(--sui-bg-third-level) 45%,
+    var(--sui-bg-second-level) 50%,
+    var(--sui-bg-third-level) 55%,
+    var(--sui-border-main) 70%,
+    var(--sui-border-main) 100%
+  );
+  --sui-badge-accent: #b9beff;
+  --sui-badge-success: #8de1af;
+  --sui-badge-warning: #ffc782;
+  --sui-badge-error: #ffb0bf;
+}

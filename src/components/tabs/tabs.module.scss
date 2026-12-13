@@ -1,0 +1,31 @@
+.tabsRoot {
+  display: flex;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+}
+
+.scrollable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: none;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+.panel:not(:empty) {
+  padding-block-start: var(--sui-space-4);
+}
+.tabsRoot[data-orientation='vertical'] {
+  flex-direction: column;
+}
