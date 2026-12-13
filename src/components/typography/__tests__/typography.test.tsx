@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { Typography, TypographyVariant } from '../typography';
+import { Typography, type TypographyProps, type TypographyVariant } from '../typography';
 import { typographyConfig } from '../typography.config';
 
 const allVariants = {
@@ -52,10 +52,12 @@ describe('Typography component', () => {
   });
 
   it('renders null and logs error for unknown variant', () => {
+    const invalidVariant = 'unknown';
+    expectTypeOf<typeof invalidVariant>().not.toExtend<TypographyProps['variant']>();
+
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(vi.fn());
     const { container } = render(
-      // @ts-expect-error: из-за намеренной ошибки для теста, для замены any
-      <Typography variant="unknown">Invalid</Typography>
+      <Typography variant={invalidVariant as TypographyVariant}>Invalid</Typography>
     );
     expect(container.firstChild).toBeNull();
     expect(consoleSpy).toHaveBeenCalledWith(

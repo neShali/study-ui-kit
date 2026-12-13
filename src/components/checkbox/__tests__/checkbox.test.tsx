@@ -57,12 +57,10 @@ describe('Checkbox component', () => {
   it('does not call onChange when unavailable', () => {
     const handleChange = vi.fn();
 
-    // disabled
     const { unmount: unmountDisabled } = render(<Checkbox disabled onChange={handleChange} />);
     fireEvent.click(screen.getByRole('checkbox'));
     unmountDisabled();
 
-    // N/A
     const { unmount: unmountNa } = render(<Checkbox isNa onChange={handleChange} />);
     fireEvent.click(screen.getByRole('checkbox'));
     unmountNa();

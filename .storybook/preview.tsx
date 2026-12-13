@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
-import { IconSprite } from '../src/components/icon/iconSprite';
+import { useGlobals } from 'storybook/preview-api';
+import { ThemeProvider } from '../src/components/theme';
 import '../src/styles/index.scss';
 import './preview.scss';
 
@@ -20,12 +21,18 @@ const preview: Preview = {
   },
   initialGlobals: { theme: 'light' },
   decorators: [
-    (Story, context) => (
-      <div data-study-theme={context.globals.theme} className="study-preview">
-        <IconSprite />
-        <Story />
-      </div>
-    ),
+    function WithTheme(Story) {
+      const [globals, updateGlobals] = useGlobals();
+      return (
+        <ThemeProvider
+          className="study-preview"
+          theme={globals.theme === 'dark' ? 'dark' : 'light'}
+          onThemeChange={(theme) => updateGlobals({ theme })}
+        >
+          <Story />
+        </ThemeProvider>
+      );
+    },
   ],
   parameters: { layout: 'padded', controls: { expanded: true } },
 };

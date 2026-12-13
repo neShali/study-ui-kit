@@ -478,7 +478,6 @@ $transparent-overlay: linear-gradient(
     align-items: center;
     gap: inherit;
     position: relative;
-    /* Optically center the lettering within its line box. */
     inset-block-start: -0.075em;
   }
 

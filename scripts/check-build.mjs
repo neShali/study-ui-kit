@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-// NodeNext resolves declarations with the same extension rules as native ESM.
 async function normalizeDeclarations(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const file = join(dir, entry.name);

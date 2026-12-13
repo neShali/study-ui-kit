@@ -4,6 +4,7 @@ export * from './components/textArea';
 export * from './components/checkbox';
 export * from './components/radioButton';
 export * from './components/toggle';
+export * from './components/theme';
 export * from './components/avatar';
 export * from './components/icon';
 export * from './components/typography';

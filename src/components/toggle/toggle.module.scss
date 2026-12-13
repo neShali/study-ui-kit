@@ -51,11 +51,11 @@
   }
 }
 
-:is(.on, :has(.checkboxInput:checked)) {
+.toggle:is(.on, :has(.checkboxInput:checked)) {
   background-color: var(--sui-brand-primary-default);
 }
 
-:is(.on, :has(.checkboxInput:checked)):hover {
+.toggle:is(.on, :has(.checkboxInput:checked)):hover {
   background-color: var(--sui-brand-primary-click);
   border: 0.03125rem solid var(--sui-border-main);
 }

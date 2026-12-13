@@ -8,7 +8,6 @@ export const useChipsPosition = (
   const chipContainerRef = useRef<HTMLDivElement>(null);
   const [textIndent, setTextIndent] = useState(0);
 
-  // Reserve the first text line for the entire row of inline tags.
   useBrowserLayoutEffect(() => {
     if (chips.length === 0) {
       setTextIndent(0);
@@ -33,7 +32,6 @@ export const useChipsPosition = (
     return () => observer.disconnect();
   }, [chips]);
 
-  // Синхронизация скролла для тега
   useBrowserLayoutEffect(() => {
     if (chipContainerRef.current && textareaRef.current) {
       const scrollTop = textareaRef.current.scrollTop;

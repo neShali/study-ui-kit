@@ -5,7 +5,6 @@ interface PortalHostProps {
   children: (container: HTMLElement) => ReactNode;
 }
 
-/** Resolve the actual CSS ancestor, including nested themes and dialog portals. */
 export function PortalHost({ container, children }: PortalHostProps) {
   const [marker, setMarker] = useState<HTMLSpanElement | null>(null);
   const scope = marker?.closest<HTMLElement>('[data-study-theme]');

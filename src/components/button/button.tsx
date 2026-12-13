@@ -149,7 +149,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const Comp = asChild ? Root : 'button';
 
-    // вспомогательная функция для того чтобы различать передан ли children или если тег есть, но он пустой
     function isEmptyChildren(children: React.ReactNode): boolean {
       if (children === null || children === undefined) {
         return true;

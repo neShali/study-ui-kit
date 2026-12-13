@@ -1,0 +1,12 @@
+.root {
+  background-color: var(--sui-bg-first-level);
+  color: var(--sui-text-primary);
+  font-family: var(--sui-font);
+}
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  vertical-align: middle;
+}

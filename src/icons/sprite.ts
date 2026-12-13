@@ -20,7 +20,6 @@ export function acquireSprite(doc: Document) {
     svg.setAttribute('height', '0');
     svg.style.position = 'absolute';
     svg.dataset.studySprite = '0';
-    // Geometry is restricted and serialized by the build-time SVG parser.
     svg.innerHTML = iconNames
       .map((name) => {
         const { viewBox, body } = glyphs[name];
