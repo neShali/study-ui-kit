@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
 import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -22,11 +23,10 @@ const meta: Meta<typeof Button> = {
     },
   },
   component: Button,
+  render: renderButtonStory,
   parameters: {
     layout: 'centered',
-    backgrounds: {
-      default: 'lightGray',
-    },
+    previewStyle: { backgroundColor: '#414854' },
   },
   tags: ['autodocs'],
   title: 'Components/Button/Button Transparent',

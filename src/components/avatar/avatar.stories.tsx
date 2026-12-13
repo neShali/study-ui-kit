@@ -14,9 +14,7 @@ const meta: Meta<typeof Avatar> = {
       if: { arg: 'onClick', truthy: false },
     },
     onClick: {
-      control: {
-        type: 'object',
-      },
+      control: false,
       if: { arg: 'href', truthy: false },
     },
   },

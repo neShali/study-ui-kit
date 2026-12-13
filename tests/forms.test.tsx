@@ -30,6 +30,12 @@ it('provides native date, time, phone and select inputs', () => {
   expect(screen.getByLabelText('Время')).toHaveAttribute('type', 'time');
   expect(screen.getByRole('combobox')).toHaveValue('a');
 });
+it('updates an initially empty select when its options arrive', () => {
+  const { rerender } = render(<Input variant="select" aria-label="Выбор" />);
+  expect(screen.queryAllByRole('option')).toHaveLength(0);
+  rerender(<Input variant="select" aria-label="Выбор" options={[{ value: 'ready', label: 'Готово' }]} />);
+  expect(screen.getByRole('combobox')).toHaveValue('ready');
+});
 it('limits and resets an uncontrolled textarea, preserving whole graphemes', async () => {
   const user = userEvent.setup();
   render(

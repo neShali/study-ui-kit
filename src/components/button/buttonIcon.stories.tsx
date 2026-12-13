@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -9,66 +10,34 @@ const meta: Meta<typeof Button> = {
       control: { type: 'select' },
       options: iconNames,
     },
-    borderRadius: {
-      control: { type: 'radio' },
-      options: ['round'],
-      description: 'Border radius for icon buttons',
-      defaultValue: 'round',
-    },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { 'aria-label': 'Действие' },
   parameters: {
     layout: 'centered',
+    docs: { description: { component: 'Кнопки без подписи. Фон и рамку задаёт выбранный variant. Доступное имя задаётся через aria-label.' } },
   },
   tags: ['autodocs'],
-  title: 'Components/Button/Button Icon',
+  title: 'Components/Button/Icon Only Examples',
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const IconButton_Outline: Story = (args: ButtonProps) => (
-  <Button {...args}>
-    <a aria-label="Открыть пример" href="#example" />
-  </Button>
-);
-
-IconButton_Outline.args = {
-  iconName: 'more_24',
-  variant: 'outline',
-  asChild: true,
+export const IconButton_Outline: Story = {
+  args: { iconName: 'more_24', variant: 'outline', asChild: true, 'aria-label': 'Открыть пример' },
 };
 
-export const IconButton_Glass: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButton_Glass.parameters = {
-  backgrounds: {
-    default: 'lightGray',
-  },
+export const IconButton_Glass: Story = {
+  parameters: { previewStyle: { backgroundColor: 'var(--sui-text-secondary)' } },
+  args: { iconName: 'notification_24', variant: 'glass' },
 };
 
-IconButton_Glass.args = {
-  iconName: 'notification_24',
-  variant: 'glass',
+export const IconButton_Primary: Story = {
+  args: { iconName: 'add_24', variant: 'primary' },
 };
 
-export const IconButton_Primary: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButton_Primary.args = {
-  iconName: 'add_24',
-  variant: 'primary',
-};
-
-export const IconButtonWithBadge_Outline: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButtonWithBadge_Outline.args = {
-  iconName: 'notification_24',
-  variant: 'outline',
-  badge: true,
+export const IconButtonWithBadge_Outline: Story = {
+  args: { iconName: 'notification_24', variant: 'outline', badge: true },
 };

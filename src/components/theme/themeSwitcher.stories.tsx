@@ -5,7 +5,7 @@ const meta = {
   title: 'Components/ThemeSwitcher',
   component: ThemeSwitcher,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: { localTheme: true },
 } satisfies Meta<typeof ThemeSwitcher>;
 
 export default meta;

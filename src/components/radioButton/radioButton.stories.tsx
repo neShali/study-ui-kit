@@ -81,6 +81,7 @@ export const Default_Checked: Story = {
 
 export const Glass: Story = {
   render: ControlledTemplate,
+  parameters: { previewStyle: { backgroundColor: 'var(--sui-text-secondary)' } },
   args: {
     ...Default.args,
     variant: 'glass',

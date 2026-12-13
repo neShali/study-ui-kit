@@ -477,8 +477,12 @@ $transparent-overlay: linear-gradient(
     display: inline-flex;
     align-items: center;
     gap: inherit;
-    position: relative;
-    inset-block-start: -0.075em;
+    &:not(:has(> *)) {
+      display: block;
+      align-content: center;
+      min-block-size: 1lh;
+      text-box: trim-both cap alphabetic;
+    }
   }
 
   &.fullWidth {

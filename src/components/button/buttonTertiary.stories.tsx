@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -22,6 +23,8 @@ const meta: Meta<typeof Button> = {
     },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { children: 'Button Label' },
   parameters: {
     layout: 'centered',
   },
@@ -30,31 +33,27 @@ const meta: Meta<typeof Button> = {
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const Tertiary: Story = (args: ButtonProps) => <Button {...args}>Button Label</Button>;
-
-Tertiary.args = {
-  iconName: 'heart_24',
-  variant: 'tertiary',
+export const Tertiary: Story = {
+  args: {
+    iconName: 'heart_24',
+    variant: 'tertiary',
+  },
 };
 
-export const Tertiary_Active: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Tertiary_Active.args = {
-  iconName: 'heart_24',
-  isActive: true,
-  variant: 'tertiary',
+export const Tertiary_Active: Story = {
+  args: {
+    iconName: 'heart_24',
+    isActive: true,
+    variant: 'tertiary',
+  },
 };
 
-export const Tertiary_Disabled: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Tertiary_Disabled.args = {
-  disabled: true,
-  iconName: 'heart_24',
-  variant: 'tertiary',
+export const Tertiary_Disabled: Story = {
+  args: {
+    disabled: true,
+    iconName: 'heart_24',
+    variant: 'tertiary',
+  },
 };

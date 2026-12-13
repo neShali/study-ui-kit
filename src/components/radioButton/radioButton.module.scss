@@ -126,6 +126,8 @@
 
 .radio {
   position: relative;
+  box-sizing: border-box;
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
@@ -210,17 +212,10 @@
 }
 
 .default {
-  --sui-container-checked-bg: var(--sui-bg-second-level);
-  --sui-container-checked-hover-bg: var(--sui-bg-second-level);
-  --sui-container-checked-active-bg: var(--sui-bg-button-ghost-bs-click);
+  --sui-container-hover-bg: transparent;
+  --sui-container-active-bg: transparent;
   --sui-radio-checked-hover-border: 1px solid var(--sui-brand-primary-click);
   --sui-radio-checked-hover-bg: var(--sui-brand-primary-click);
-
-  &:is(.checked, :has(input:checked)) {
-    &:active:not(.disabled):not(.error) {
-      background-color: var(--sui-container-checked-active-bg);
-    }
-  }
 }
 
 .glass {

@@ -7,7 +7,7 @@ import { Tooltip } from './tooltip';
 const meta: Meta<typeof Tooltip> = {
   title: 'Components/Tooltip',
   component: Tooltip,
-  parameters: { layout: 'centered' },
+  parameters: { previewStyle: { minHeight: '10rem', width: '28rem' } },
   args: { content: 'Сохранить черновик' },
 };
 export default meta;

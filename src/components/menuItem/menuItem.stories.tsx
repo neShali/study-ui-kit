@@ -6,12 +6,14 @@ import { Button } from '../button';
 export default {
   title: 'Components/MenuItem',
   component: MenuItem,
+  parameters: { previewStyle: { width: '24rem', minHeight: '12rem' } },
   tags: ['autodocs'],
 } satisfies Meta<typeof MenuItem>;
 export const Default: StoryObj<typeof MenuItem> = {
   args: { label: 'Скопировать', iconName: 'copy_24' },
   render: (args) => (
     <MiniMenu
+      align="center"
       items={[{ id: 'copy', label: 'Скопировать' }]}
       renderItem={() => <MenuItem {...args} />}
     >

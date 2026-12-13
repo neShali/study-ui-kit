@@ -1,7 +1,51 @@
 .study-preview {
   box-sizing: border-box;
-  min-width: min(16rem, 85vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: min(16rem, 100%);
   max-width: 100%;
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--sui-radius-lg);
+}
+
+.sb-main-centered #storybook-root,
+.docs-story > div {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.study-preview > :where(:not([data-radix-popper-content-wrapper])) {
+  max-width: 100%;
+}
+
+.button-gallery {
+  display: grid;
+  width: 44rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: var(--sui-space-4);
+}
+
+.button-example {
+  display: grid;
+  gap: var(--sui-space-1);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.button-example-surface {
+  display: grid;
+  place-items: center;
+  min-height: 4.5rem;
+  border-radius: var(--sui-radius-md);
+  background: var(--sui-bg-second-level);
+
+  &[data-variant='glass'] {
+    background: var(--sui-text-secondary);
+  }
+
+  &:is([data-variant='modal-button'], [data-variant='frost-glass'], [data-variant='transparent']) {
+    background: #414854;
+  }
 }

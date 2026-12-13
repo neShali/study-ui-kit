@@ -3,6 +3,9 @@ import { Accordion } from './accordion';
 export default {
   title: 'Components/Accordion',
   component: Accordion,
+  parameters: {
+    previewStyle: { width: '32rem', minHeight: '19rem', alignItems: 'flex-start' },
+  },
   tags: ['autodocs'],
 } satisfies Meta<typeof Accordion>;
 const items = [

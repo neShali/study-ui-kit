@@ -36,3 +36,8 @@ export const WithoutText: Story = {
     </Wrapper>
   ),
 };
+
+export const Centered: Story = {
+  ...Default,
+  args: { children: 'На правах рекламы', centered: true },
+};

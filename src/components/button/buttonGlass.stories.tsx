@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -22,42 +23,38 @@ const meta: Meta<typeof Button> = {
     },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { children: 'Button Label' },
   parameters: {
     layout: 'centered',
-    backgrounds: {
-      default: 'lightGray',
-    },
+    previewStyle: { backgroundColor: 'var(--sui-text-secondary)' },
   },
   tags: ['autodocs'],
   title: 'Components/Button/Button Glass',
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const Glass: Story = (args: ButtonProps) => <Button {...args}>Button Label</Button>;
-
-Glass.args = {
-  iconName: 'heart_24',
-  variant: 'glass',
+export const Glass: Story = {
+  args: {
+    iconName: 'heart_24',
+    variant: 'glass',
+  },
 };
 
-export const Glass_Active: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Glass_Active.args = {
-  iconName: 'heart_24',
-  isActive: true,
-  variant: 'glass',
+export const Glass_Active: Story = {
+  args: {
+    iconName: 'heart_24',
+    isActive: true,
+    variant: 'glass',
+  },
 };
 
-export const Glass_Disabled: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Glass_Disabled.args = {
-  disabled: true,
-  iconName: 'heart_24',
-  variant: 'glass',
+export const Glass_Disabled: Story = {
+  args: {
+    disabled: true,
+    iconName: 'heart_24',
+    variant: 'glass',
+  },
 };

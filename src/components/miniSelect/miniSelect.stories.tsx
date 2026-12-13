@@ -3,6 +3,7 @@ import { MiniSelect } from './miniSelect';
 export default {
   title: 'Components/MiniSelect',
   component: MiniSelect,
+  parameters: { previewStyle: { width: '30rem', minHeight: '24rem' } },
   tags: ['autodocs'],
 } satisfies Meta<typeof MiniSelect>;
 export const Default: StoryObj<typeof MiniSelect> = {

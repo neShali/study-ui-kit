@@ -1,14 +1,27 @@
-import React, { useState, useEffect } from 'react';
-
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { userEvent, within } from 'storybook/test';
 
 import { iconNames } from '../icon';
-import { Input, IInputProps } from './input';
+import { Input } from './input';
+
+const selectOptions = [
+  { value: 'option1', label: 'Опция номер один' },
+  { value: 'option2', label: 'Вторая опция для выбора' },
+  { value: 'option3', label: 'И ещё одна, третья' },
+];
 
 const meta: Meta<typeof Input> = {
   component: Input,
   title: 'Components/Input',
   tags: ['autodocs'],
+  args: { options: selectOptions },
+  render: (args) => {
+    if (args.variant === 'phone') {
+      return <Input {...args} countryCode={args.countryCode ?? '+7'} />;
+    }
+    return <Input {...args} />;
+  },
   parameters: {
     layout: 'centered',
   },
@@ -49,10 +62,19 @@ const meta: Meta<typeof Input> = {
       description: 'Конечная иконка',
     },
     countryCode: {
+      if: { arg: 'variant', eq: 'phone' },
       control: { type: 'text' },
       description: 'Для варианта phone: префикс к номеру',
       defaultValue: '+7',
       table: { defaultValue: { summary: '+7' } },
+    },
+    options: {
+      if: { arg: 'variant', eq: 'select' },
+      control: 'object',
+    },
+    heightVariant: {
+      control: 'radio',
+      options: ['default', 'small'],
     },
     prefixText: {
       control: { type: 'text' },
@@ -79,6 +101,7 @@ export const TextWithPrefixSeparator: Story = {
   args: {
     variant: 'text',
     placeholder: 'Введите текст',
+    prefixIconName: 'profile_circle_24',
     prefixSeparator: true,
   },
 };
@@ -94,7 +117,7 @@ export const TextLoading: Story = {
   args: {
     ...Text.args,
     prefixText: '@',
-    value: 'nickname',
+    defaultValue: 'nickname',
     isLoading: true,
   },
 };
@@ -103,7 +126,7 @@ export const TextLoadingSmall: Story = {
   args: {
     ...Text.args,
     prefixText: '@',
-    value: 'nickname',
+    defaultValue: 'nickname',
     heightVariant: 'small',
     isLoading: true,
   },
@@ -116,22 +139,7 @@ export const TextDisabled: Story = {
   },
 };
 
-function ControlledPasswordTemplate(args: IInputProps) {
-  const [value, setValue] = useState('');
-  useEffect(() => {
-    if ('value' in args) setValue(args.value as string);
-  }, [args, args.value]);
-  return (
-    <Input
-      {...args}
-      value={value}
-      onChange={(e) => setValue((e.target as HTMLInputElement).value)}
-    />
-  );
-}
-
 export const Nickname: Story = {
-  render: ControlledPasswordTemplate,
   args: {
     placeholder: 'Придумайте никнейм',
     prefixText: '@',
@@ -139,7 +147,6 @@ export const Nickname: Story = {
 };
 
 export const Password: Story = {
-  render: ControlledPasswordTemplate,
   args: {
     variant: 'password',
     placeholder: 'Введите пароль',
@@ -148,13 +155,16 @@ export const Password: Story = {
 
 export const PasswordVisible: Story = {
   ...Password,
-  args: {
-    ...Password.args,
+  args: { ...Password.args, defaultValue: 'Учебный пароль' },
+  play: async ({ canvasElement, args }) => {
+    if (args.variant === 'password' && !args.disabled && !args.isLoading) {
+      const reveal = within(canvasElement).queryByRole('button', { name: 'Показать пароль' });
+      if (reveal) await userEvent.click(reveal);
+    }
   },
 };
 
 export const PasswordError: Story = {
-  render: ControlledPasswordTemplate,
   args: {
     variant: 'password',
     placeholder: 'Введите пароль',
@@ -175,9 +185,13 @@ export const PhoneLoading: Story = {
     variant: 'phone',
     placeholder: 'Номер телефона',
     countryCode: '+7',
-    value: '953 123-45-67',
+    defaultValue: '953 123-45-67',
     isLoading: true,
   },
+};
+
+export const Field: Story = {
+  args: { variant: 'field', placeholder: 'Введите значение' },
 };
 
 export const DateInput: Story = {
@@ -200,12 +214,6 @@ export const WithIcons: Story = {
     suffixIconName: 'close_24',
   },
 };
-
-const selectOptions = [
-  { value: 'option1', label: 'Опция номер один' },
-  { value: 'option2', label: 'Вторая опция для выбора' },
-  { value: 'option3', label: 'И ещё одна, третья' },
-];
 
 export const Select: Story = {
   args: {
@@ -237,7 +245,7 @@ export const Search: Story = {
 export const SearchLoading: Story = {
   args: {
     variant: 'search',
-    value: 'query',
+    defaultValue: 'query',
     isLoading: true,
   },
 };
@@ -253,7 +261,7 @@ function AllVariantsStory() {
         display: 'flex',
         flexDirection: 'column',
         gap: '1.25rem',
-        width: '25rem',
+        width: '100%',
       }}
     >
       <Input
@@ -311,6 +319,6 @@ function AllVariantsStory() {
 export const AllVariants: Story = {
   render: AllVariantsStory,
   parameters: {
-    controls: { hideNoControlsWarning: true },
+    controls: { disable: true },
   },
 };

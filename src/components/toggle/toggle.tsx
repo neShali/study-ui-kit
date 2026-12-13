@@ -17,7 +17,7 @@ export const Toggle = forwardRef<HTMLInputElement, IToggleProps>(function Toggle
     <label
       className={clsx(
         styles.toggle,
-        styles[variant],
+        variant === 'v2' && styles.v2,
         checked && styles.on,
         disabled && styles.disabled,
         className

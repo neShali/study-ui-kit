@@ -4,6 +4,7 @@
   z-index: var(--sui-layer-dialog);
   overflow-y: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--sui-space-4);
   box-sizing: border-box;
@@ -11,6 +12,8 @@
 }
 .dialog {
   box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
   width: min(100%, 30rem);
   padding: var(--sui-space-6);
   display: grid;

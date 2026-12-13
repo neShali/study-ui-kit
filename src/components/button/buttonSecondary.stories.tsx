@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -22,6 +23,8 @@ const meta: Meta<typeof Button> = {
     },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { children: 'Button Label' },
   parameters: {
     layout: 'centered',
   },
@@ -30,31 +33,27 @@ const meta: Meta<typeof Button> = {
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const Secondary: Story = (args: ButtonProps) => <Button {...args}>Button Label</Button>;
-
-Secondary.args = {
-  iconName: 'heart_24',
-  variant: 'secondary',
+export const Secondary: Story = {
+  args: {
+    iconName: 'heart_24',
+    variant: 'secondary',
+  },
 };
 
-export const Secondary_Active: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Secondary_Active.args = {
-  iconName: 'heart_24',
-  isActive: true,
-  variant: 'secondary',
+export const Secondary_Active: Story = {
+  args: {
+    iconName: 'heart_24',
+    isActive: true,
+    variant: 'secondary',
+  },
 };
 
-export const Secondary_Disabled: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Secondary_Disabled.args = {
-  disabled: true,
-  iconName: 'heart_24',
-  variant: 'secondary',
+export const Secondary_Disabled: Story = {
+  args: {
+    disabled: true,
+    iconName: 'heart_24',
+    variant: 'secondary',
+  },
 };

@@ -5,6 +5,11 @@ import { typographyConfig } from './typography.config';
 
 const meta: Meta<typeof Typography> = {
   component: Typography,
+  render: ({ asChild, children, ...args }) => (
+    <Typography {...args} asChild={asChild}>
+      {asChild ? <span>{children}</span> : children}
+    </Typography>
+  ),
   parameters: {
     layout: 'centered',
   },

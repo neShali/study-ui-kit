@@ -34,6 +34,12 @@
   align-items: center;
 }
 
+.label {
+  align-content: center;
+  min-block-size: 1lh;
+  text-box: trim-both cap alphabetic;
+}
+
 .lineFull {
   width: 100%;
   height: 0.0625rem;

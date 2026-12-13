@@ -1,7 +1,7 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
-import React, { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useArgs } from 'storybook/preview-api';
 
-import { Tabs, TabsProps } from './tabs';
+import { Tabs, type TabsProps } from './tabs';
 
 const TABS = [
   { label: 'Публикации', value: 'publications' },
@@ -11,6 +11,19 @@ const TABS = [
 
 const meta: Meta<typeof Tabs> = {
   component: Tabs,
+  args: { items: TABS, activeTab: TABS[0].value },
+  render: function Interactive(args) {
+    const [, updateArgs] = useArgs<TabsProps>();
+    return (
+      <Tabs
+        {...args}
+        onTabClick={(activeTab) => {
+          updateArgs({ activeTab });
+          args.onTabClick?.(activeTab);
+        }}
+      />
+    );
+  },
   parameters: {
     layout: 'centered',
   },
@@ -19,49 +32,8 @@ const meta: Meta<typeof Tabs> = {
 };
 
 export default meta;
-type Story = StoryFn<typeof Tabs>;
+type Story = StoryObj<typeof Tabs>;
 
-export const Default: Story = (args: TabsProps) => {
-  const [activeTab, setActiveTab] = useState(args.activeTab ?? TABS[0].value);
-  return <Tabs {...args} activeTab={activeTab} items={TABS} onTabClick={setActiveTab} />;
-};
-Default.args = {
-  items: TABS,
-  activeTab: TABS[0].value,
-};
-
-Default.parameters = {
-  backgrounds: {
-    default: 'white',
-  },
-};
-
-export const DisabledItem: Story = (args: TabsProps) => {
-  const [activeTab, setActiveTab] = useState(TABS[0].value);
-  return <Tabs {...args} activeTab={activeTab} items={TABS} onTabClick={setActiveTab} />;
-};
-DisabledItem.args = {
-  items: TABS,
-  activeTab: TABS[0].value,
-};
-
-DisabledItem.parameters = {
-  backgrounds: {
-    default: 'white',
-  },
-};
-
-export const LikesActive: Story = (args: TabsProps) => {
-  const [activeTab, setActiveTab] = useState(TABS[2].value);
-  return <Tabs {...args} activeTab={activeTab} items={TABS} onTabClick={setActiveTab} />;
-};
-LikesActive.args = {
-  items: TABS,
-  activeTab: TABS[2].value,
-};
-
-LikesActive.parameters = {
-  backgrounds: {
-    default: 'white',
-  },
-};
+export const Default: Story = {};
+export const DisabledItem: Story = {};
+export const LikesActive: Story = { args: { activeTab: TABS[2].value } };

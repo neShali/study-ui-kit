@@ -28,7 +28,7 @@ export const Divider = forwardRef<HTMLDivElement, IDividerProps>(function Divide
         data-testid="divider-root"
       >
         <span className={styles.lineLeft} />
-        <Typography variant="c2">{children}</Typography>
+        <Typography variant="c2" className={styles.label}>{children}</Typography>
         <span className={styles.lineRight} />
       </div>
     );

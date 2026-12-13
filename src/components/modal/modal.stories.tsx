@@ -1,20 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { Modal, type ModalProps } from './modal';
 import { Button } from '../button';
 
 export default {
   title: 'Components/Modal',
   component: Modal,
-  parameters: { docs: { story: { height: '24rem' } } },
+  parameters: {
+    layout: 'padded',
+    previewStyle: { minHeight: '24rem' },
+  },
   tags: ['autodocs'],
 } satisfies Meta<typeof Modal>;
 function Confirmation(args: ModalProps) {
-  const [open, setOpen] = useState(false);
+  const [, updateArgs] = useArgs<ModalProps>();
+  const setOpen = (open: boolean) => {
+    updateArgs({ open });
+    args.onOpenChange?.(open);
+  };
   return (
     <Modal
       {...args}
-      open={open}
       onOpenChange={setOpen}
       trigger={<Button>Открыть диалог</Button>}
       actions={
@@ -29,7 +35,7 @@ function Confirmation(args: ModalProps) {
   );
 }
 export const Primary: StoryObj<typeof Modal> = {
-  args: { title: 'Сохранить изменения?', description: 'Настройки вступят в силу сразу.' },
+  args: { open: false, title: 'Сохранить изменения?', description: 'Настройки вступят в силу сразу.' },
   render: Confirmation,
 };
 export const OnlyContent: StoryObj<typeof Modal> = {

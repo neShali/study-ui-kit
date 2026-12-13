@@ -11,7 +11,6 @@ import clsx from 'clsx';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { Spin } from '../spin';
-import { Typography } from '../typography';
 import type { IconName } from '../../icons/generated';
 import styles from './input.module.scss';
 
@@ -30,13 +29,16 @@ interface InputAppearance {
 type TextProps = InputAppearance &
   Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> & {
     variant?: Exclude<TInputVariant, 'select'>;
+    options?: never;
     countryCode?: string;
     onClearValue?: () => void;
   };
 type SelectProps = InputAppearance &
   Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> & {
     variant: 'select';
-    options: readonly { value: string | number; label: string; disabled?: boolean }[];
+    options?: readonly { value: string | number; label: string; disabled?: boolean }[];
+    countryCode?: never;
+    onClearValue?: never;
   };
 export type IInputProps = TextProps | SelectProps;
 
@@ -52,6 +54,9 @@ export const Input = forwardRef<HTMLInputElement | HTMLSelectElement, IInputProp
       suffixIconName,
       prefixText,
       prefixSeparator,
+      options = [],
+      countryCode,
+      onClearValue,
       onChange,
       disabled,
       ...nativeProps
@@ -60,7 +65,7 @@ export const Input = forwardRef<HTMLInputElement | HTMLSelectElement, IInputProp
     useImperativeHandle(ref, () => node.current!);
     const [visible, setVisible] = useState(false);
     const small = heightVariant === 'small';
-    const prefix = prefixText ?? (props.variant === 'phone' ? props.countryCode : undefined);
+    const prefix = prefixText ?? (variant === 'phone' ? countryCode : undefined);
     const before =
       prefixIconName ??
       (variant === 'search' ? (small ? 'search_normal_16' : 'search_24') : undefined);
@@ -73,20 +78,17 @@ export const Input = forwardRef<HTMLInputElement | HTMLSelectElement, IInputProp
     let control;
     let action;
     if (props.variant === 'select') {
-      const { options, ...attrs } = nativeProps as Omit<
-        SelectProps,
-        keyof InputAppearance | 'variant'
-      >;
+      const attrs = nativeProps as SelectHTMLAttributes<HTMLSelectElement>;
       control = (
         <select
           {...attrs}
           {...common}
           ref={node}
-          className={styles.inputField}
+          className={clsx(styles.inputField, prefix && styles.withTextPrefix)}
           onChange={onChange}
         >
           {options.map((option) => (
-            <option key={option.value} {...option}>
+            <option key={option.value} value={option.value} disabled={option.disabled}>
               {option.label}
             </option>
           ))}
@@ -94,8 +96,6 @@ export const Input = forwardRef<HTMLInputElement | HTMLSelectElement, IInputProp
       );
     } else {
       const {
-        countryCode: _countryCode,
-        onClearValue,
         onKeyDown,
         type,
         ...attrs
@@ -182,9 +182,7 @@ export const Input = forwardRef<HTMLInputElement | HTMLSelectElement, IInputProp
         aria-busy={isLoading || undefined}
       >
         {prefix && (
-          <Typography component="span" className={styles.textPrefix} variant="h9">
-            {prefix}
-          </Typography>
+          <span className={styles.textPrefix}>{prefix}</span>
         )}
         {before && (
           <span className={styles.iconPrefix}>

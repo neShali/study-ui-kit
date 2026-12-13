@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useArgs } from 'storybook/preview-api';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -24,19 +24,28 @@ export default meta;
 type Story = StoryObj<typeof TextArea>;
 
 const Template = (args: ITextArea) => {
-  const [value, setValue] = useState(args.value || '');
-  return <TextArea {...args} value={value} onChange={setValue} />;
+  const [, updateArgs] = useArgs<ITextArea>();
+  return (
+    <TextArea
+      {...args}
+      value={args.value ?? args.defaultValue ?? ''}
+      onChange={(value) => {
+        updateArgs({ value });
+        args.onChange?.(value);
+      }}
+    />
+  );
 };
 
 const TagsTemplate = (args: ITextArea) => {
-  const [value, setValue] = useState(args.value || '');
-  const [chips, setChips] = useState(args.chips || []);
+  const [, updateArgs] = useArgs<ITextArea>();
+  const { value = '', chips = [] } = args;
 
   const contentText = value.trim();
   const isErrorValidation = contentText.length === 0;
 
   const handleRemoveChip = (id: string) => {
-    setChips((prev) => prev.filter((chip) => chip.id !== id));
+    updateArgs({ chips: chips.filter((chip) => chip.id !== id) });
     args.onRemoveChip?.(id);
   };
 
@@ -72,9 +81,11 @@ const TagsTemplate = (args: ITextArea) => {
       {...args}
       chips={chips}
       value={value}
-      variant="tags"
       leftAction={emojiButton}
-      onChange={setValue}
+      onChange={(next) => {
+        updateArgs({ value: next });
+        args.onChange?.(next);
+      }}
       onRemoveChip={handleRemoveChip}
       rightAction={sendButton}
     />
@@ -99,6 +110,7 @@ export const WithInitialText: Story = {
 export const TagsWithChips: Story = {
   render: TagsTemplate,
   args: {
+    variant: 'tags',
     placeholder: 'Ваш ответ',
     chips: [{ id: '1', label: 'Дизайн', removable: true }],
   },
@@ -107,6 +119,7 @@ export const TagsWithChips: Story = {
 export const TagsWithoutChips: Story = {
   render: TagsTemplate,
   args: {
+    variant: 'tags',
     placeholder: 'Комментировать',
   },
 };

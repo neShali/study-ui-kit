@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -22,39 +23,37 @@ const meta: Meta<typeof Button> = {
     },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { children: 'Button Label' },
   parameters: {
     layout: 'centered',
   },
   tags: ['autodocs'],
-  title: 'Components/Button/ButtonPrimary',
+  title: 'Components/Button/Button Primary',
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const Primary: Story = (args: ButtonProps) => <Button {...args}>Button Label</Button>;
-
-Primary.args = {
-  iconName: 'heart_24',
-  variant: 'primary',
+export const Primary: Story = {
+  args: {
+    iconName: 'heart_24',
+    variant: 'primary',
+  },
 };
 
-export const Primary_Active: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Primary_Active.args = {
-  iconName: 'heart_24',
-  isActive: true,
-  variant: 'primary',
+export const Primary_Active: Story = {
+  args: {
+    iconName: 'heart_24',
+    isActive: true,
+    variant: 'primary',
+  },
 };
 
-export const Primary_Disabled: Story = (args: ButtonProps) => (
-  <Button {...args}>Button Label</Button>
-);
-
-Primary_Disabled.args = {
-  disabled: true,
-  iconName: 'heart_24',
-  variant: 'primary',
+export const Primary_Disabled: Story = {
+  args: {
+    disabled: true,
+    iconName: 'heart_24',
+    variant: 'primary',
+  },
 };

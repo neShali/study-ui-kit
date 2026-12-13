@@ -22,6 +22,9 @@
   height: 1px;
   opacity: 0;
 }
+.chip > span {
+  text-box: trim-both cap alphabetic;
+}
 .chip:has(input:checked) {
   background: var(--sui-brand-secondary-default);
   color: var(--sui-text-adverse);

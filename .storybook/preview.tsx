@@ -1,5 +1,4 @@
 import type { Preview } from '@storybook/react-vite';
-import { useGlobals } from 'storybook/preview-api';
 import { ThemeProvider } from '../src/components/theme';
 import '../src/styles/index.scss';
 import './preview.scss';
@@ -21,19 +20,21 @@ const preview: Preview = {
   },
   initialGlobals: { theme: 'light' },
   decorators: [
-    function WithTheme(Story) {
-      const [globals, updateGlobals] = useGlobals();
+    function WithTheme(Story, { globals, parameters }) {
+      const theme = globals.theme === 'dark' ? 'dark' : 'light';
       return (
         <ThemeProvider
           className="study-preview"
-          theme={globals.theme === 'dark' ? 'dark' : 'light'}
-          onThemeChange={(theme) => updateGlobals({ theme })}
+          style={parameters.previewStyle}
+          key={parameters.localTheme ? theme : undefined}
+          theme={parameters.localTheme ? undefined : theme}
+          defaultTheme={theme}
         >
           <Story />
         </ThemeProvider>
       );
     },
   ],
-  parameters: { layout: 'padded', controls: { expanded: true } },
+  parameters: { layout: 'centered', controls: { expanded: true } },
 };
 export default preview;

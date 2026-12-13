@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import React from 'react';
 
 import type { IMiniMenuItem } from './types';
 
@@ -9,27 +8,8 @@ import { MiniMenu } from './miniMenu';
 const meta: Meta<typeof MiniMenu> = {
   component: MiniMenu,
   parameters: {
-    layout: 'centered',
+    previewStyle: { width: '30rem', minHeight: '22rem' },
   },
-  decorators: (Story) => (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: '30px 20px',
-      }}
-    >
-      <div
-        style={{
-          height: '6.25rem',
-          width: '100%',
-        }}
-      >
-        <Story />
-      </div>
-    </div>
-  ),
   tags: ['autodocs'],
   title: 'Components/MiniMenu',
 };

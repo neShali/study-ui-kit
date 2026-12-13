@@ -1,7 +1,8 @@
-import type { Meta, StoryFn } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { iconNames } from '../icon';
-import { Button, ButtonProps } from './button';
+import { Button } from './button';
+import { renderButtonStory } from './renderButtonStory';
 
 const meta: Meta<typeof Button> = {
   argTypes: {
@@ -12,41 +13,19 @@ const meta: Meta<typeof Button> = {
     borderRadius: { control: false },
   },
   component: Button,
+  render: renderButtonStory,
+  args: { iconName: 'heart_24', variant: 'icon-button', 'aria-label': 'В избранное' },
   parameters: {
     layout: 'centered',
+    docs: { description: { component: 'Вариант icon-button — прозрачная кнопка с иконкой. При наведении и выборе меняется цвет иконки.' } },
   },
   tags: ['autodocs'],
-  title: 'Components/Button/Button Icon Variant',
+  title: 'Components/Button/Icon Button',
 };
 
 export default meta;
-type Story = StoryFn<typeof Button>;
+type Story = StoryObj<typeof Button>;
 
-export const IconButtonVariant: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButtonVariant.args = {
-  iconName: 'heart_24',
-  variant: 'icon-button',
-};
-
-export const IconButtonVariant_Active: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButtonVariant_Active.args = {
-  iconName: 'heart_24',
-  isActive: true,
-  variant: 'icon-button',
-};
-
-export const IconButtonVariant_Disabled: Story = (args: ButtonProps) => (
-  <Button aria-label="Действие" {...args} />
-);
-
-IconButtonVariant_Disabled.args = {
-  disabled: true,
-  iconName: 'heart_24',
-  variant: 'icon-button',
-};
+export const Default: Story = {};
+export const Active: Story = { args: { isActive: true } };
+export const Disabled: Story = { args: { disabled: true } };
